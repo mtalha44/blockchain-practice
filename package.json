@@ -1,4 +1,17 @@
 {
   "name": "blockchain-practice",
-  "packageManager": "yarn@4.9.2"
+  "version": "1.0.0",
+  "packageManager": "yarn@4.9.2",
+  "type": "module",
+  "scripts": {
+    "compile": "npx solcjs --bin --abi --include-path node_modules/ --base-path . -o ./build ./contracts/Counter.sol",
+    "deploy": "yarn node scripts/deploy.js"
+  },
+  "dependencies": {
+    "ethers": "^6.15.0",
+    "fs-extra": "^11.3.2"
+  },
+  "devDependencies": {
+    "solc": "^0.8.30"
+  }
 }
