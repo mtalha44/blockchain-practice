@@ -48,6 +48,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "blockchain-practice@workspace:."
   dependencies:
+    dotenv: "npm:^17.2.3"
     ethers: "npm:^6.15.0"
     fs-extra: "npm:^11.3.2"
     solc: "npm:^0.8.30"
@@ -65,6 +66,13 @@ __metadata:
   version: 8.3.0
   resolution: "commander@npm:8.3.0"
   checksum: 10c0/8b043bb8322ea1c39664a1598a95e0495bfe4ca2fad0d84a92d7d1d8d213e2a155b441d2470c8e08de7c4a28cf2bc6e169211c49e1b21d9f7edc6ae4d9356060
+  languageName: node
+  linkType: hard
+
+"dotenv@npm:^17.2.3":
+  version: 17.2.3
+  resolution: "dotenv@npm:17.2.3"
+  checksum: 10c0/c884403209f713214a1b64d4d1defa4934c2aa5b0002f5a670ae298a51e3c3ad3ba79dfee2f8df49f01ae74290fcd9acdb1ab1d09c7bfb42b539036108bb2ba0
   languageName: node
   linkType: hard
 

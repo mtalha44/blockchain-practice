@@ -8,6 +8,7 @@
     "deploy": "yarn node scripts/deploy.js"
   },
   "dependencies": {
+    "dotenv": "^17.2.3",
     "ethers": "^6.15.0",
     "fs-extra": "^11.3.2"
   },
