@@ -1,13 +1,11 @@
-require("dotenv").config();
+import dotenv from "dotenv";
+dotenv.config();
 import { ethers } from "ethers";
 import fs from "fs";
 
 async function DeployContract() {
   const provider = new ethers.JsonRpcProvider(process.env.RPC_URL);
-
-  // ⚠️  paste your real Ganache private key here (starts with 0x + 64 hex chars)
-  const wallet = new ethers.Wallet(PRIVATE_KEY, provider);
-
+  const wallet = new ethers.Wallet(process.env.PRIVATE_KEY, provider);
   const abi = fs.readFileSync(
     "./build/contracts_Counter_sol_Counter.abi",
     "utf8"
@@ -16,10 +14,11 @@ async function DeployContract() {
     "./build/contracts_Counter_sol_Counter.bin",
     "utf8"
   );
-
   const contractFactory = new ethers.ContractFactory(abi, bin, wallet);
   console.log("Deploying, please wait...");
   const contract = await contractFactory.deploy();
+  await contract.waitForDeployment();
+  console.log("Contract deployed to address:", await contract.getAddress());
 
   // const transactionReceipt = contract.deploymentTransaction();
   // console.log("Transaction hash:", transactionReceipt.hash);
@@ -43,19 +42,23 @@ async function DeployContract() {
   //Interacting with contract:
   //I'm going to call the `increment` function of the deployed contract
 
-  const countNmb = await contract.getCount();
-  console.log(`count ${countNmb}`); //count -> 0
-  await contract.increment(); // count + 1
-  const countNmb2 = await contract.getCount(); // count -> 1
-  console.log(`count ${countNmb2}`); //count -> 1
-  await contract.decrement(); // count - 1
-  const countNmb3 = await contract.getCount(); // count -> 1
-  console.log(`count ${countNmb3}`); //count -> 0
+  let count = await contract.getCount();
+  console.log(`count ${count}`); //count -> 0
+
+  count = await contract.increment(); // count + 1
+  await count.wait(); // wait for the transaction to be mined
+  count = await contract.getCount();
+  console.log("After Increment", count.toString()); //count -> 1
+
+  count = await contract.decrement(); // count - 1
+  await count.wait(); // wait for the transaction to be mined
+  count = await contract.getCount(); // count -> 1
+  console.log(`count ${count}`); //count -> 0
 
   // => we can create function with parameters
 
   const txCount = await contract.userAdd(5);
-  const txReceipt = await txCount.wait(1);
+  const txReceipt = await txCount.wait();
   console.log("Transaction confirmed in block:", txReceipt.blockNumber);
 
   const countNmb4 = await contract.getCount();
